@@ -2,7 +2,7 @@ manifestVersion: 1
 id: agent932-teslamate
 category: automation
 name: TeslaMate
-version: "4.3.0"
+version: "4.5.0"
 tagline: A self-hosted data logger for your Tesla
 icon: https://raw.githubusercontent.com/agent932/umbrel-apps/main/agent932-teslamate/assets/agent932-teslamate.svg
 description: >-
@@ -53,28 +53,23 @@ description: >-
 
   - TeslaMate is not affiliated with, endorsed by, or sponsored by Tesla, Inc.
 releaseNotes: >-
-  Updates TeslaMate and its Grafana dashboards to 4.3.0.
+  Updates TeslaMate and its Grafana dashboards to 4.5.0.
 
 
-  Grafana is upgraded to 13.2. A new dashboard shows historical temperatures,
-  and the order of your vehicles can now be edited on the settings page.
+  TeslaMate now publishes the car's VIN over MQTT and shows it as the serial
+  number in the Home Assistant device info, and we use the latest Grafana
+  (13.3.1).
 
 
-  If a car is added to your Tesla account while TeslaMate is running, a reload
-  button now starts logging it without a restart. Geo-fence links in the Grafana
-  dashboards open in the same tab, so the Back button returns to the dashboard.
-
-
-  Fixes include a crash that stopped logging when the car reported an outdated
-  timestamp after being offline or asleep, and a crash when cancelling an
-  update.
-
-
-  Home Assistant MQTT discovery users: TeslaMate no longer re-runs the discovery
-  migration on every restart, so entities are no longer briefly removed and
-  recreated. Home Assistant may log one harmless "conflicting MQTT discovery
-  message" warning per legacy topic after each restart. Upgrading directly from
-  4.1.x no longer preserves entity registry customizations.
+  Garbled data from Tesla's stream no longer makes MQTT and Home Assistant show
+  wrong values, and TeslaMate then reconnects to the stream, so correct data
+  arrives again sooner. Every drive now gets its elevation, ascent and descent,
+  also when the stream stopped sending positions. Changing the address language
+  with many stored addresses no longer crashes the settings page, and Battery
+  Health averages your last 10 charges instead of jumping with each one. The
+  Charge Level dashboard draws its moving percentiles several times faster, and
+  looking up addresses or the terrain elevation no longer holds a database
+  connection while waiting.
 
 
   Full release notes: https://github.com/teslamate-org/teslamate/releases
